@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مؤلف الأسماء | مولد اقتراحات ذكي للاسماء</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="أداة ذكية لتحويل الأسماء العادية إلى تنويعات احترافية وجذابة. مثالية لصناع المحتوى والمهنيين.">
+    <meta property="og:title" content="مؤلف الأسماء | اقتراحات ذكية">
+    <meta property="og:description" content="حول اسمك إلى لمسة سحرية بضغطة واحدة.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#6366f1">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="title-group">
+                <h1>مؤلف الأسماء</h1>
+                <p class="subtitle">حول اسمك إلى تنويعات احترافية وجذابة بلمسة واحدة</p>
+            </div>
+            <button id="themeToggle" class="theme-toggle" aria-label="تبديل السمات">
+                <svg id="themeIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <div class="input-row">
+                    <div class="field">
+                        <label for="nameInput">الأسماء الأساسية:</label>
+                        <textarea id="nameInput" placeholder="مثال: محمد الباشا" spellcheck="false"></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="customTitle">لقب مخصص (اختياري):</label>
+                        <input type="text" id="customTitle" class="style-input" placeholder="مثال: الخبير">
+                    </div>
+                </div>
+
+                <div class="input-hint">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    يمكنك كتابة عدة أسماء (سطر لكل اسم) وسيتم استخدام اللقب المخصص فيها جميعاً.
+                </div>
+
+                <div class="actions-row">
+                    <button class="btn-generate" id="generateBtn">
+                        <span>توليد الاقتراحات</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <polyline points="1 20 1 14 7 14"></polyline>
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                        </svg>
+                    </button>
+                    <button class="btn-clear" id="clearBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M3 6h18"></path>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="result-actions-group" id="resultActions" style="display: none;">
+                    <button class="btn-copy-total" id="copyAllTotalBtn">نسخ جميع النتائج</button>
+                    <button class="btn-export-excel" id="exportExcelBtn">استخراج إكسل</button>
+                </div>
+            </section>
+
+            <section class="results-section" id="resultsContainer">
+                <!-- Results injected here -->
+            </section>
+
+            <section class="history-section" id="historySection" style="display: none;">
+                <label>عمليات حديثة:</label>
+                <div class="history-tags" id="historyTags"></div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+
+</html>
